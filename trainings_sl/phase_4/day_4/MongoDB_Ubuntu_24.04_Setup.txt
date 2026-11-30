@@ -1,0 +1,106 @@
+MongoDB Installation on Ubuntu 24.04
+====================================
+
+Run these commands in Ubuntu Terminal. MongoDB is installed system-wide, not into the Desktop folder.
+
+1. Update Ubuntu
+----------------
+
+    sudo apt update
+    sudo apt upgrade -y
+
+2. Install prerequisites
+------------------------
+
+    sudo apt install -y curl gnupg
+
+3. Import the MongoDB 8.0 GPG key
+---------------------------------
+
+    curl -fsSL https://pgp.mongodb.com/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
+
+4. Add the MongoDB repository for Ubuntu 24.04 (Noble)
+------------------------------------------------------
+
+    echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+
+5. Update the package list
+--------------------------
+
+    sudo apt update
+
+6. Install MongoDB
+------------------
+
+    sudo apt install -y mongodb-org
+
+7. Start the MongoDB service
+----------------------------
+
+    sudo systemctl start mongod
+
+8. Enable MongoDB at startup
+----------------------------
+
+    sudo systemctl enable mongod
+
+9. Check the service status
+---------------------------
+
+    sudo systemctl status mongod
+
+10. Check the MongoDB server version
+------------------------------------
+
+    mongod --version
+
+11. Open the MongoDB shell
+--------------------------
+
+    mongosh
+
+12. List databases in mongosh
+-----------------------------
+
+    show dbs
+
+13. Useful MongoDB service commands
+----------------------------------
+
+Run these in Ubuntu Terminal, not inside mongosh:
+
+    sudo systemctl status mongod
+    sudo systemctl restart mongod
+    sudo systemctl stop mongod
+    sudo systemctl start mongod
+    sudo journalctl -u mongod -n 50 --no-pager
+
+14. Basic mongosh commands
+--------------------------
+
+Run these inside mongosh. Switching to a database does not create it; MongoDB creates it when data is first stored.
+
+    use learning
+    db
+    db.createCollection("students")
+    show collections
+
+Insert one document, then list documents:
+
+    db.students.insertOne({ name: "Asha", age: 20, course: "Computer Science" })
+    db.students.find()
+    db.students.find({ age: { $gte: 18 } })
+
+Update and delete a matching document:
+
+    db.students.updateOne({ name: "Asha" }, { $set: { course: "Software Engineering" } })
+    db.students.deleteOne({ name: "Asha" })
+
+Get help for shell and database commands:
+
+    help
+    db.help()
+
+To leave the MongoDB shell, run:
+
+    exit

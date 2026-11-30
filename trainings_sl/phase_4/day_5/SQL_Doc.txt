@@ -1,0 +1,284 @@
+SQL Commands and Relational Database Design
+===========================================
+
+Examples use MySQL 8-compatible syntax. Some details, such as AUTO_INCREMENT, USE, GRANT, and LIMIT, vary by database system.
+
+One-line SQL comment
+--------------------
+
+    -- A one-line comment starts with two hyphens and a space
+    SELECT CURRENT_DATE;
+
+Command types
+-------------
+
+DDL: Data Definition Language
+-----------------------------
+
+DDL creates or changes database structures. DROP and TRUNCATE are destructive; check the target before using them.
+
+    -- Create a database for practice
+    CREATE DATABASE company_demo;
+
+    -- Select the database to use in this MySQL session
+    USE company_demo;
+
+    -- Create a department table with a primary key
+    CREATE TABLE departments (
+        department_id INT PRIMARY KEY AUTO_INCREMENT,
+        department_name VARCHAR(60) NOT NULL UNIQUE
+    );
+
+    -- Create an employee table linked to its department
+    CREATE TABLE employees (
+        employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        full_name VARCHAR(100) NOT NULL,
+        department_id INT,
+        manager_id INT,
+        salary DECIMAL(10, 2) NOT NULL DEFAULT 0,
+        hired_on DATE,
+        email VARCHAR(150) UNIQUE,
+        CONSTRAINT fk_employees_department
+            FOREIGN KEY (department_id) REFERENCES departments (department_id),
+        CONSTRAINT fk_employees_manager
+            FOREIGN KEY (manager_id) REFERENCES employees (employee_id)
+    );
+
+    -- Add a column to an existing table
+    ALTER TABLE employees ADD COLUMN phone VARCHAR(25);
+
+    -- Create an index to speed up department lookups
+    CREATE INDEX idx_employees_department ON employees (department_id);
+
+    -- Remove a table and its structure permanently
+    DROP TABLE old_employees;
+
+    -- Remove every row while keeping the table structure
+    TRUNCATE TABLE temporary_imports;
+
+DML: Data Manipulation Language
+-------------------------------
+
+DML inserts, changes, and removes table rows.
+
+    -- Add a department row
+    INSERT INTO departments (department_name) VALUES ('Engineering');
+
+    -- Add an employee row using the department's key
+    INSERT INTO employees (full_name, department_id, salary, hired_on, email)
+    VALUES ('Asha Patel', 1, 82000.00, '2025-03-10', 'asha@example.com');
+
+    -- Raise the salary for one employee
+    UPDATE employees SET salary = 85000.00 WHERE employee_id = 1;
+
+    -- Delete one employee row
+    DELETE FROM employees WHERE employee_id = 1;
+
+Always check the WHERE condition before UPDATE or DELETE. Without WHERE, every row can be affected.
+
+DQL: Data Query Language
+------------------------
+
+DQL retrieves and summarizes data. SELECT is commonly taught as its own command category.
+
+    -- Return selected columns
+    SELECT employee_id, full_name, salary FROM employees;
+
+    -- Filter rows and sort highest salary first
+    SELECT full_name, salary FROM employees
+    WHERE salary >= 60000
+    ORDER BY salary DESC;
+
+    -- Find names beginning with A
+    SELECT full_name FROM employees WHERE full_name LIKE 'A%';
+
+    -- Match any department ID in the list
+    SELECT full_name FROM employees WHERE department_id IN (1, 2, 3);
+
+    -- Find rows where the optional hire date is missing
+    SELECT full_name FROM employees WHERE hired_on IS NULL;
+
+    -- Return the first 10 rows after sorting
+    SELECT employee_id, full_name FROM employees ORDER BY employee_id LIMIT 10;
+
+    -- Count employees in each department
+    SELECT department_id, COUNT(*) AS employee_count
+    FROM employees
+    GROUP BY department_id;
+
+    -- Keep departments whose average salary is at least 70000
+    SELECT department_id, AVG(salary) AS average_salary
+    FROM employees
+    GROUP BY department_id
+    HAVING AVG(salary) >= 70000;
+
+    -- Find employees earning more than the overall average
+    SELECT full_name, salary
+    FROM employees
+    WHERE salary > (SELECT AVG(salary) FROM employees);
+
+    -- Name a query result temporarily so it can be reused below
+    WITH department_totals AS (
+        SELECT department_id, COUNT(*) AS employee_count
+        FROM employees
+        GROUP BY department_id
+    )
+    SELECT department_id, employee_count
+    FROM department_totals
+    WHERE employee_count > 1;
+
+DCL: Data Control Language
+--------------------------
+
+DCL controls database privileges. The account used for GRANT or REVOKE needs permission to manage grants.
+
+    -- Give an existing local account read-only access to this database
+    GRANT SELECT ON company_demo.* TO 'analyst'@'localhost';
+
+    -- Remove that account's read access
+    REVOKE SELECT ON company_demo.* FROM 'analyst'@'localhost';
+
+TCL: Transaction Control Language
+---------------------------------
+
+TCL groups changes so they can be committed or rolled back together.
+
+    -- Start a transaction
+    START TRANSACTION;
+
+    -- Apply a change inside the transaction
+    UPDATE employees SET salary = salary + 1000 WHERE employee_id = 1;
+
+    -- Mark a point that can be rolled back to
+    SAVEPOINT before_second_change;
+
+    -- Undo changes made after the savepoint
+    ROLLBACK TO SAVEPOINT before_second_change;
+
+    -- Permanently save the remaining transaction changes
+    COMMIT;
+
+    -- Use this instead of COMMIT to discard an uncommitted transaction
+    ROLLBACK;
+
+Keys
+----
+
+- Primary key: uniquely identifies each row; it must be unique and not NULL.
+- Foreign key: references a key in another table and helps enforce referential integrity.
+- Candidate key: any minimal column set that can uniquely identify a row.
+- Alternate key: a candidate key not selected as the primary key.
+- Composite key: a key made from two or more columns.
+- Unique key: prevents duplicate values; NULL behavior can differ by database.
+
+    -- Use a two-column primary key for a many-to-many link table
+    CREATE TABLE projects (
+        project_id INT PRIMARY KEY AUTO_INCREMENT,
+        project_name VARCHAR(100) NOT NULL
+    );
+
+    CREATE TABLE employee_projects (
+        employee_id INT NOT NULL,
+        project_id INT NOT NULL,
+        assigned_on DATE NOT NULL,
+        PRIMARY KEY (employee_id, project_id),
+        FOREIGN KEY (employee_id) REFERENCES employees (employee_id),
+        FOREIGN KEY (project_id) REFERENCES projects (project_id)
+    );
+
+Joins
+-----
+
+Joins combine related rows using a matching condition.
+
+    -- Return only employees with a matching department
+    SELECT e.full_name, d.department_name
+    FROM employees AS e
+    INNER JOIN departments AS d ON e.department_id = d.department_id;
+
+    -- Return every employee, even if no department matches
+    SELECT e.full_name, d.department_name
+    FROM employees AS e
+    LEFT JOIN departments AS d ON e.department_id = d.department_id;
+
+    -- Return every department, even if it has no employees
+    SELECT e.full_name, d.department_name
+    FROM employees AS e
+    RIGHT JOIN departments AS d ON e.department_id = d.department_id;
+
+    -- Pair every employee with every department
+    SELECT e.full_name, d.department_name
+    FROM employees AS e
+    CROSS JOIN departments AS d;
+
+    -- Match employees to their managers in the same table
+    SELECT worker.full_name AS employee, manager.full_name AS manager
+    FROM employees AS worker
+    LEFT JOIN employees AS manager ON worker.manager_id = manager.employee_id;
+
+MySQL does not provide a native FULL OUTER JOIN. A LEFT JOIN combined with a RIGHT JOIN using UNION can represent one.
+
+Normalization
+-------------
+
+Normalization organizes data to reduce duplication and update anomalies. Each normal form builds on the previous one.
+
+- First Normal Form (1NF): each cell holds one value, and each row can be uniquely identified.
+- Second Normal Form (2NF): in 1NF, and every non-key column depends on the whole candidate key, not just part of a composite key.
+- Third Normal Form (3NF): in 2NF, and non-key columns do not depend on other non-key columns.
+- Boyce-Codd Normal Form (BCNF): every determinant is a candidate key; it is stricter than 3NF.
+
+    -- Avoid storing several products in one order cell; use one row per order item
+    CREATE TABLE order_items (
+        order_id INT NOT NULL,
+        product_id INT NOT NULL,
+        quantity INT NOT NULL,
+        PRIMARY KEY (order_id, product_id)
+    );
+
+    -- Keep department details in their own table instead of repeating them per employee
+    SELECT e.full_name, d.department_name
+    FROM employees AS e
+    JOIN departments AS d ON e.department_id = d.department_id;
+
+ER-to-relational mapping
+------------------------
+
+Mapping converts an Entity-Relationship (ER) model into relational tables.
+
+- Strong entity: create one table; map its simple attributes to columns and its identifier to a primary key.
+- Composite attribute: store its component values as separate columns, such as street, city, and postal_code.
+- 1:1 relationship: place a foreign key in one table, preferably on the optional or dependent side, and add UNIQUE if needed.
+- 1:N relationship: place the one-side primary key as a foreign key in the many-side table.
+- M:N relationship: create a junction table with foreign keys to both entities; use their combination as a composite key.
+- Multivalued attribute: create a separate table containing the entity key and one attribute value per row.
+- Weak entity: create a table that includes its owner's key; combine that key with the weak entity's partial key.
+
+    -- Map an M:N student-course relationship with a junction table
+    CREATE TABLE students (
+        student_id INT PRIMARY KEY AUTO_INCREMENT,
+        full_name VARCHAR(100) NOT NULL
+    );
+
+    CREATE TABLE courses (
+        course_id INT PRIMARY KEY AUTO_INCREMENT,
+        course_name VARCHAR(100) NOT NULL
+    );
+
+    CREATE TABLE enrollments (
+        student_id INT NOT NULL,
+        course_id INT NOT NULL,
+        enrolled_on DATE NOT NULL,
+        PRIMARY KEY (student_id, course_id),
+        FOREIGN KEY (student_id) REFERENCES students (student_id),
+        FOREIGN KEY (course_id) REFERENCES courses (course_id)
+    );
+
+Useful reminders
+----------------
+
+- Use single quotes for text and date values.
+- Use IS NULL or IS NOT NULL to test for missing values.
+- Use aliases such as AS average_salary to make query results easier to read.
+- Run a SELECT with the same WHERE condition before changing or deleting rows.
+- Keep keys and relationship columns consistent in type and meaning.
