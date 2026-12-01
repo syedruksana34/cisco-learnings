@@ -50,6 +50,23 @@ DDL creates or changes database structures. DROP and TRUNCATE are destructive; c
     -- Create an index to speed up department lookups
     CREATE INDEX idx_employees_department ON employees (department_id);
 
+    ##-- Create a virtual view that presents employee details with department names
+    CREATE VIEW employee_directory AS
+    SELECT e.employee_id, e.full_name, e.email, d.department_name, e.job_title
+    FROM employees AS e
+    LEFT JOIN departments AS d ON e.department_id = d.department_id;
+
+    -- Query a view like a table
+    SELECT * FROM employee_directory;
+
+    -- Replace a view definition while keeping its name
+    CREATE OR REPLACE VIEW employee_directory AS
+    SELECT employee_id, full_name, email, department_id, job_title
+    FROM employees;
+
+    -- Remove a view without deleting the underlying table data
+    DROP VIEW employee_directory;
+
     -- Remove a table and its structure permanently
     DROP TABLE old_employees;
 
@@ -126,6 +143,8 @@ DQL retrieves and summarizes data. SELECT is commonly taught as its own command 
     SELECT department_id, employee_count
     FROM department_totals
     WHERE employee_count > 1;
+
+Views are virtual query definitions: they normally store no result rows themselves. Changes to base tables are reflected when the view is queried. Simple views may be updatable, but views with joins or aggregates generally are not.
 
 DCL: Data Control Language
 --------------------------

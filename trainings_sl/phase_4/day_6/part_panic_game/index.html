@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffdf62">
+  <title>Party Panic!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="party-shell">
+    <header class="topline">
+      <a class="brand" href="./" aria-label="Party Panic home"><span class="brand-icon" aria-hidden="true">!</span><span>GOOD TIME<span class="brand-pop">!</span> ARCADE</span></a>
+      <div class="best-label"><span class="best-star" aria-hidden="true">+</span><span>BEST SCORE</span><strong id="best-score">0</strong></div>
+    </header>
+
+    <section class="party-stage" id="party-stage" aria-labelledby="game-title">
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <div class="stage-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> THE COLOR-MEMORY MAYHEM</p>
+          <h1 id="game-title">Party <span>Panic!</span></h1>
+          <p class="intro">Watch the lights. Repeat the chaos.</p>
+        </div>
+        <div class="round-tag" id="round-tag">ROUND 01</div>
+      </div>
+
+      <section class="score-strip" aria-label="Game statistics">
+        <div class="score-block"><span class="score-label">SCORE</span><strong id="score">000</strong></div>
+        <div class="score-block"><span class="score-label">STREAK</span><strong id="streak">0</strong></div>
+        <div class="score-block lives-block"><span class="score-label">LIVES</span><div class="lives" id="lives" aria-hidden="true"><span class="life">♥</span><span class="life">♥</span><span class="life">♥</span></div><span class="sr-only" id="lives-label">3 lives</span></div>
+      </section>
+
+      <div class="party-board" id="party-board" role="group" aria-label="Color pads. Repeat the light sequence in order.">
+        <button class="pad pad-coral" type="button" data-pad="0" aria-label="Coral pad" disabled><span class="pad-shape shape-pop" aria-hidden="true"></span><span class="pad-name">POP</span><span class="pad-key">1</span></button>
+        <button class="pad pad-yellow" type="button" data-pad="1" aria-label="Yellow pad" disabled><span class="pad-shape shape-zing" aria-hidden="true"></span><span class="pad-name">ZING</span><span class="pad-key">2</span></button>
+        <button class="pad pad-blue" type="button" data-pad="2" aria-label="Blue pad" disabled><span class="pad-shape shape-splash" aria-hidden="true"></span><span class="pad-name">SPLASH</span><span class="pad-key">3</span></button>
+        <button class="pad pad-green" type="button" data-pad="3" aria-label="Green pad" disabled><span class="pad-shape shape-glow" aria-hidden="true"></span><span class="pad-name">GLOW</span><span class="pad-key">4</span></button>
+      </div>
+
+      <div class="game-controls">
+        <div class="message-wrap"><span class="message-mark" aria-hidden="true">!</span><p class="message" id="message" role="status" aria-live="polite">Ready? The colors are about to get weird.</p></div>
+        <div class="control-actions"><button class="sound-button" id="sound-button" type="button" aria-pressed="true" aria-label="Turn sound off">SOUND ON</button><button class="start-button" id="start-button" type="button"><span id="start-label">Start the party</span><span class="button-arrow" aria-hidden="true">→</span></button></div>
+      </div>
+
+      <footer class="game-footer"><span>WATCH</span><span class="footer-arrow">→</span><span>REMEMBER</span><span class="footer-arrow">→</span><span>REPEAT</span><span class="footer-note">KEYS 1-4 WORK TOO</span></footer>
+    </section>
+    <p class="page-note">Four colors. One increasingly questionable memory.</p>
+  </main>
+</body>
+</html>

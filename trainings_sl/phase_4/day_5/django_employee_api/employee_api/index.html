@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Employee directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root { color-scheme: light; --ink: #1d2c28; --muted: #6d7a72; --green: #214f42; --line: #dce5dc; --orange: #d4684c; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #f3f6f2; color: var(--ink); font-family: "DM Sans", sans-serif; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: wait; opacity: .6; }
+    .topbar { height: 66px; padding: 0 max(24px, calc((100% - 1120px) / 2)); background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 700 14px "Space Grotesk", sans-serif; color: var(--ink); text-decoration: none; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: var(--green); color: #fff; font-size: 15px; }
+    .brand span:last-child { color: var(--orange); }
+    .top-links { display: flex; align-items: center; gap: 18px; font-size: 12px; color: var(--muted); }
+    .top-links a { color: var(--green); text-decoration: none; font-weight: 700; }
+    .status { display: flex; align-items: center; gap: 7px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #a0aca4; }
+    .status-dot.online { background: #43a573; }
+    .status-dot.offline { background: #ce674d; }
+    main { max-width: 1120px; width: calc(100% - 48px); margin: 0 auto; padding: 48px 0 64px; }
+    .heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .eyebrow { margin: 0 0 10px; font-size: 10px; font-weight: 700; letter-spacing: 0; color: var(--green); text-transform: uppercase; }
+    .eyebrow span { color: #aab6ad; margin: 0 5px; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: 0; }
+    h1 { margin: 0 0 8px; font-size: 36px; line-height: 1.1; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    .button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 5px; padding: 0 16px; font-size: 13px; font-weight: 700; }
+    .button svg { width: 16px; height: 16px; }
+    .primary { background: var(--green); color: #fff; }
+    .primary:hover { background: #153a30; }
+    .secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .danger { background: #a94230; color: #fff; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border: 1px solid var(--line); margin-bottom: 38px; }
+    .metric { padding: 19px 24px; min-height: 114px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric-label { display: block; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .metric strong { display: block; margin: 9px 0 2px; font: 600 26px "Space Grotesk", sans-serif; }
+    .metric small { color: var(--muted); font-size: 11px; }
+    .directory { background: var(--paper); border: 1px solid var(--line); }
+    .directory-header { padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .directory-header .eyebrow { margin-bottom: 5px; }
+    h2 { margin: 0; font-size: 19px; }
+    .search { height: 40px; width: min(300px, 45%); display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 5px; padding: 0 11px; color: var(--muted); }
+    .search:focus-within { outline: 2px solid #b9d1c1; border-color: var(--green); }
+    .search svg { width: 16px; height: 16px; flex: none; }
+    .search input { width: 100%; border: 0; outline: 0; color: var(--ink); font-size: 12px; background: transparent; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    th { height: 43px; padding: 0 16px; background: #f8faf8; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    td { height: 70px; padding: 12px 16px; border-bottom: 1px solid #edf1ed; font-size: 13px; }
+    th:first-child, td:first-child { padding-left: 24px; }
+    th:last-child, td:last-child { padding-right: 24px; }
+    .person { display: flex; align-items: center; gap: 11px; min-width: 170px; }
+    .avatar { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e3eee6; color: var(--green); font-size: 11px; font-weight: 700; }
+    .person-name { display: block; font-weight: 700; overflow-wrap: anywhere; }
+    .person-id { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .designation { color: #476253; background: #eef4ed; padding: 5px 8px; font-size: 11px; border-radius: 4px; overflow-wrap: anywhere; }
+    .actions { display: flex; justify-content: flex-end; gap: 4px; }
+    .icon-button { width: 34px; height: 34px; display: inline-grid; place-items: center; background: transparent; border: 1px solid transparent; border-radius: 5px; color: var(--muted); }
+    .icon-button:hover { border-color: var(--line); color: var(--green); }
+    .icon-button svg { width: 16px; height: 16px; }
+    .icon-button.remove:hover { color: #ad4533; }
+    .empty { text-align: center; padding: 46px 24px; color: var(--muted); font-size: 13px; }
+    .empty strong { display: block; margin-bottom: 5px; color: var(--ink); font: 600 16px "Space Grotesk", sans-serif; }
+    .footer { min-height: 45px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .notice { min-height: 22px; margin: 12px 0 0; color: var(--green); font-size: 12px; }
+    .notice.error, .form-error { color: #ae4230; }
+    dialog { width: min(510px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); box-shadow: 0 20px 70px #12281c33; }
+    dialog::backdrop { background: #17241d99; }
+    .dialog-content { padding: 26px; }
+    .dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .dialog-head .eyebrow { margin-bottom: 6px; }
+    .dialog-head h2 { font-size: 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .full { grid-column: 1 / -1; }
+    label.field { display: block; color: #45554a; font-size: 11px; font-weight: 700; }
+    .field input { display: block; width: 100%; height: 40px; margin-top: 6px; padding: 0 10px; border: 1px solid #d5dfd6; border-radius: 4px; color: var(--ink); background: #fff; font-size: 13px; }
+    .field input:focus { outline: 2px solid #b9d1c1; border-color: var(--green); }
+    .field input:disabled { background: #f3f6f3; color: var(--muted); }
+    .form-error { min-height: 18px; margin: 12px 0 0; font-size: 12px; }
+    .dialog-copy { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) {
+      .topbar { padding: 0 16px; }
+      .top-links { gap: 10px; }
+      main { width: calc(100% - 32px); padding-top: 32px; }
+      .heading { align-items: start; flex-direction: column; }
+      h1 { font-size: 30px; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric { min-height: 90px; padding: 15px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .metric:last-child { border-bottom: 0; }
+      .directory-header { align-items: stretch; flex-direction: column; padding: 18px; }
+      .search { width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+      .dialog-content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">P</span>people<span>.</span></a>
+    <div class="top-links"><span class="status"><span class="status-dot" id="status-dot"></span><span id="status-text">Connecting</span></span><a href="/docs/">API docs</a></div>
+  </header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">Workspace <span>/</span> People</p><h1>Employees</h1><p class="subtitle">Your team, all in one place.</p></div><button class="button primary" id="add"><i data-lucide="plus" aria-hidden="true"></i> Add employee</button></div>
+    <section class="metrics" aria-label="Employee overview">
+      <div class="metric"><span class="metric-label">Total employees</span><strong id="total">0</strong><small>People in the directory</small></div>
+      <div class="metric"><span class="metric-label">Designations</span><strong id="roles">0</strong><small>Distinct roles</small></div>
+      <div class="metric"><span class="metric-label">Average salary</span><strong id="average">-</strong><small>Across all employees</small></div>
+    </section>
+    <section class="directory" aria-labelledby="directory-title">
+      <div class="directory-header"><div><p class="eyebrow">Your team</p><h2 id="directory-title">Employee directory</h2></div><label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="search" type="search" placeholder="Search name, ID, or designation" aria-label="Search employees"></label></div>
+      <div class="table-wrap" id="table-wrap"><table><thead><tr><th>Employee</th><th>Designation</th><th>Age</th><th>Salary</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-copy"></span></div>
+      <div class="footer"><span id="result-count">0 employees</span><span>Employee directory</span></div>
+    </section>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="employee-dialog" aria-labelledby="form-title"><form id="employee-form" class="dialog-content"><div class="dialog-head"><div><p class="eyebrow">Employee details</p><h2 id="form-title">Add employee</h2></div><button type="button" class="icon-button" data-close="employee-dialog" aria-label="Close" title="Close"><i data-lucide="x" aria-hidden="true"></i></button></div>
+    <div class="form-grid"><label class="field">Employee ID<input name="id" type="number" min="1" step="1" required></label><label class="field">Age<input name="age" type="number" min="1" step="1" required></label><label class="field full">Full name<input name="name" type="text" required></label><label class="field">Designation<input name="desig" type="text" required></label><label class="field">Salary<input name="salary" type="number" min="0" step="any" required></label></div>
+    <p class="form-error" id="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" data-close="employee-dialog">Cancel</button><button type="submit" class="button primary" id="save">Add employee</button></div></form></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><div class="dialog-content"><div class="dialog-head"><div><p class="eyebrow">Confirm deletion</p><h2 id="delete-title">Delete employee?</h2></div><button type="button" class="icon-button" data-close="delete-dialog" aria-label="Close" title="Close"><i data-lucide="x" aria-hidden="true"></i></button></div><p class="dialog-copy" id="delete-copy"></p><p class="form-error" id="delete-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" data-close="delete-dialog">Cancel</button><button type="button" class="button danger" id="confirm-delete">Delete employee</button></div></div></dialog>
+  <script>
+    const state = { employees: [], editingId: null, deletingId: null, loadError: false };
+    const element = (selector) => document.querySelector(selector);
+    const form = element('#employee-form');
+    const employeeDialog = element('#employee-dialog');
+    const deleteDialog = element('#delete-dialog');
+    const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+    const icons = () => window.lucide?.createIcons();
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+
+    async function request(path, options = {}) {
+      const response = await fetch(path, { ...options, headers: { 'Content-Type': 'application/json', ...options.headers } });
+      if (response.status === 204) return null;
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to complete the request.');
+      return data;
+    }
+
+    function notice(message, error = false) {
+      element('#notice').textContent = message;
+      element('#notice').classList.toggle('error', error);
+    }
+
+    function render() {
+      const query = element('#search').value.trim().toLowerCase();
+      const filtered = state.employees.filter((employee) => [employee.id, employee.name, employee.desig].some((value) => String(value).toLowerCase().includes(query)));
+      const roles = new Set(state.employees.map((employee) => employee.desig.toLowerCase()));
+      const average = state.employees.length ? state.employees.reduce((sum, employee) => sum + employee.salary, 0) / state.employees.length : null;
+      element('#total').textContent = state.employees.length;
+      element('#roles').textContent = roles.size;
+      element('#average').textContent = average === null ? '-' : numberFormat.format(average);
+      element('#result-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'employee' : 'employees'}`;
+      element('#rows').innerHTML = filtered.map((employee) => {
+        const initials = employee.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+        return `<tr><td><div class="person"><span class="avatar">${escapeHtml(initials)}</span><span><span class="person-name">${escapeHtml(employee.name)}</span><span class="person-id">ID ${employee.id}</span></span></div></td><td><span class="designation">${escapeHtml(employee.desig)}</span></td><td>${employee.age}</td><td>${numberFormat.format(employee.salary)}</td><td><div class="actions"><button class="icon-button" data-action="edit" data-id="${employee.id}" title="Edit employee" aria-label="Edit ${escapeHtml(employee.name)}"><i data-lucide="pencil" aria-hidden="true"></i></button><button class="icon-button remove" data-action="delete" data-id="${employee.id}" title="Delete employee" aria-label="Delete ${escapeHtml(employee.name)}"><i data-lucide="trash-2" aria-hidden="true"></i></button></div></td></tr>`;
+      }).join('');
+      element('#table-wrap').hidden = !filtered.length;
+      element('#empty').hidden = Boolean(filtered.length);
+      element('#empty-title').textContent = state.loadError ? 'Unable to load employees' : query ? 'No matching employees' : 'No employees yet';
+      element('#empty-copy').textContent = state.loadError ? 'Check the connection and reload the page.' : query ? 'Try another search.' : 'Add an employee to start your directory.';
+      icons();
+    }
+
+    async function loadEmployees() {
+      try {
+        state.employees = await request('/api/employees/');
+        state.loadError = false;
+        element('#status-dot').className = 'status-dot online';
+        element('#status-text').textContent = 'Connected';
+        render();
+        return true;
+      } catch (error) {
+        state.loadError = true;
+        element('#status-dot').className = 'status-dot offline';
+        element('#status-text').textContent = 'Unavailable';
+        notice(error.message || 'Unable to connect to the server.', true);
+        render();
+        return false;
+      }
+    }
+
+    function openEmployee(employee = null) {
+      form.reset();
+      state.editingId = employee ? employee.id : null;
+      form.elements.id.disabled = Boolean(employee);
+      element('#form-title').textContent = employee ? 'Edit employee' : 'Add employee';
+      element('#save').textContent = employee ? 'Save changes' : 'Add employee';
+      element('#form-error').textContent = '';
+      if (employee) for (const field of ['id', 'name', 'age', 'salary', 'desig']) form.elements[field].value = employee[field];
+      employeeDialog.showModal();
+    }
+
+    element('#add').addEventListener('click', () => openEmployee());
+    element('#search').addEventListener('input', render);
+    document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => document.getElementById(button.dataset.close).close()));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const employee = { id: Number(form.elements.id.value), name: form.elements.name.value.trim(), age: Number(form.elements.age.value), salary: Number(form.elements.salary.value), desig: form.elements.desig.value.trim() };
+      const editing = state.editingId !== null;
+      const button = element('#save');
+      button.disabled = true;
+      element('#form-error').textContent = '';
+      try {
+        await request(editing ? `/api/employees/${state.editingId}/` : '/api/employees/', { method: editing ? 'PUT' : 'POST', body: JSON.stringify(employee) });
+        employeeDialog.close();
+        if (await loadEmployees()) notice(editing ? 'Employee updated.' : 'Employee added.');
+      } catch (error) { element('#form-error').textContent = error.message || 'Unable to save employee.'; }
+      finally { button.disabled = false; }
+    });
+    element('#rows').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const employee = state.employees.find((item) => item.id === Number(button.dataset.id));
+      if (!employee) return;
+      if (button.dataset.action === 'edit') { openEmployee(employee); return; }
+      state.deletingId = employee.id;
+      element('#delete-copy').textContent = `Delete ${employee.name} from the employee directory? This cannot be undone.`;
+      element('#delete-error').textContent = '';
+      deleteDialog.showModal();
+    });
+    element('#confirm-delete').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await request(`/api/employees/${state.deletingId}/`, { method: 'DELETE' });
+        deleteDialog.close();
+        if (await loadEmployees()) notice('Employee deleted.');
+      } catch (error) { element('#delete-error').textContent = error.message || 'Unable to delete employee.'; }
+      finally { button.disabled = false; }
+    });
+    icons();
+    loadEmployees();
+  </script>
+</body>
+</html>
