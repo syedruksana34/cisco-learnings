@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+}
+
+.navbar {
+  background: #1e293b;
+  color: white;
+  padding: 18px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+}
+
+.home {
+  width: 100%;
+  padding: 48px 24px;
+}
+
+.home-intro {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.home h1 {
+  margin: 0 0 20px;
+  line-height: 1.35;
+}
+
+.home-intro p,
+.card p {
+  line-height: 1.6;
+}
+
+.home-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  margin: 40px auto 0;
+  max-width: 700px;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.card h2 {
+  margin: 0;
+}
+
+.card-action {
+  margin-top: auto;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .home {
+    padding: 32px 20px;
+  }
+
+  .home-cards {
+    flex-direction: column;
+    margin-top: 28px;
+  }
+
+  .card {
+    flex: none;
+  }
+}
+
+form {
+  background: white;
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  color: #1e293b;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.table-container {
+  padding: 24px;
+  overflow-x: auto;
+}
+
+.employee-table {
+  min-width: 720px;
+}
+
+.employee-table input,
+.employee-table select {
+  min-width: 130px;
+  margin: 0;
+  padding: 8px;
+}
+
+.employee-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.employee-actions button {
+  padding: 8px 12px;
+}
+
+.button-secondary {
+  background: #64748b;
+}
+
+.button-danger {
+  background: #dc2626;
+}
+
+.employee-message {
+  max-width: 900px;
+  margin: 0 auto 12px;
+  text-align: left;
+  white-space: pre-line;
+}
+
+.employee-message.error {
+  color: #b91c1c;
+}
+
+.employee-message.success {
+  color: #15803d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 25px;
+}
+
+th, td {
+  padding: 15px;
+  border: 1px solid #ddd;
+}
+
+th {
+  background: #1e293b;
+  color: white;
+}
