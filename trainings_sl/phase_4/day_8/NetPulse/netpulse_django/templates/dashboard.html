@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - NetPulse{% endblock %}
+
+{% block content %}
+<h2 style="color: #001a4d; margin-bottom: 30px; font-size: 24px;">Network Monitoring Dashboard</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Devices</div>
+        <div class="stat-number">{{ total_devices }}</div>
+    </div>
+    
+    <div class="stat-card online">
+        <div class="stat-label">Online</div>
+        <div class="stat-number">{{ online_devices }}</div>
+    </div>
+    
+    <div class="stat-card offline">
+        <div class="stat-label">Offline</div>
+        <div class="stat-number">{{ offline_devices }}</div>
+    </div>
+    
+    <div class="stat-card locations">
+        <div class="stat-label">Locations</div>
+        <div class="stat-number">{{ distinct_locations }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Quick Actions</h2>
+    <p>
+        <a href="{% url 'admin:devices_device_add' %}" class="button button-primary">+ Add Device</a>
+        <a href="{% url 'devices:inventory' %}" class="button button-secondary">View Inventory</a>
+    </p>
+</div>
+
+{% if total_devices == 0 %}
+<div class="card">
+    <div class="empty-state">
+        <p>No devices found in inventory.</p>
+        <a href="{% url 'admin:devices_device_add' %}" class="button">Add Your First Device</a>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <h2>Device Status Summary</h2>
+    <p>
+        <strong>Total:</strong> {{ total_devices }} devices | 
+        <strong>Online:</strong> {{ online_devices }} | 
+        <strong>Offline:</strong> {{ offline_devices }}
+    </p>
+    <p><a href="{% url 'devices:inventory' %}" class="button">View Detailed Inventory</a></p>
+</div>
+{% endif %}
+{% endblock %}

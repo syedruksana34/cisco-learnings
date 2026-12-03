@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Inventory - NetPulse{% endblock %}
+
+{% block content %}
+<h2 style="color: #001a4d; margin-bottom: 30px; font-size: 24px;">Device Inventory</h2>
+
+<div class="filter-section">
+    <h3 style="color: #001a4d; margin-bottom: 15px;">Search & Filter</h3>
+    <form method="get" action="{% url 'devices:inventory' %}">
+        <div class="filter-row">
+            <div class="filter-group">
+                <label for="search">Search (ID, Name, IP, Location)</label>
+                <input 
+                    type="text" 
+                    id="search" 
+                    name="search" 
+                    value="{{ search_query }}"
+                    placeholder="Enter search term..."
+                >
+            </div>
+            
+            <div class="filter-group">
+                <label for="device_type">Device Type</label>
+                <select id="device_type" name="device_type">
+                    <option value="">All Types</option>
+                    {% for device_type in all_device_types %}
+                        <option value="{{ device_type }}" {% if device_type_filter == device_type %}selected{% endif %}>
+                            {{ device_type }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="">All Status</option>
+                    {% for status in all_statuses %}
+                        <option value="{{ status }}" {% if status_filter == status %}selected{% endif %}>
+                            {{ status }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <div class="filter-buttons">
+            <button type="submit" class="button button-primary">Apply Filters</button>
+            <a href="{% url 'devices:inventory' %}" class="button button-secondary">Clear Filters</a>
+            <a href="{% url 'admin:devices_device_add' %}" class="button button-primary">+ Add Device</a>
+        </div>
+    </form>
+</div>
+
+{% if devices %}
+    <div class="card">
+        <h2 style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Devices ({{ devices.count }})</span>
+        </h2>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Device ID</th>
+                    <th>Device Name</th>
+                    <th>Type</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for device in devices %}
+                <tr>
+                    <td>
+                        <a href="{% url 'admin:devices_device_change' device.pk %}" style="color: #0066cc; text-decoration: none;">
+                            {{ device.device_id }}
+                        </a>
+                    </td>
+                    <td>{{ device.device_name }}</td>
+                    <td>
+                        <span class="badge {% if device.device_type == 'Router' %}badge-router{% elif device.device_type == 'Switch' %}badge-switch{% else %}badge-server{% endif %}">
+                            {{ device.device_type }}
+                        </span>
+                    </td>
+                    <td>{{ device.ip_address }}</td>
+                    <td>
+                        <span class="badge {% if device.status == 'Online' %}badge-online{% else %}badge-offline{% endif %}">
+                            {{ device.status }}
+                        </span>
+                    </td>
+                    <td>{{ device.location }}</td>
+                    <td>{{ device.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="card">
+        <div class="empty-state">
+            <p>No devices found matching your criteria.</p>
+            {% if search_query or device_type_filter or status_filter %}
+                <a href="{% url 'devices:inventory' %}" class="button">Clear Filters</a>
+            {% else %}
+                <a href="{% url 'admin:devices_device_add' %}" class="button">Add Your First Device</a>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
