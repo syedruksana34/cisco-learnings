@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+netpulse.db
+netpulse.db-*
+frontend/node_modules/
+frontend/dist/
