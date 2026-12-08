@@ -20,6 +20,6 @@ Terminal outputs are labeled rendered transcripts, not terminal screenshots. Bro
 
 ![Router type filter returns only routers](evidence_screenshots/07-h6-device-type.png)
 
-![Clear Filters restores the full 22-device inventory and counts](evidence_screenshots/08-h6-clear-filters.png)
+![Clear Filters restores the full 20-device inventory and counts](evidence_screenshots/08-h6-clear-filters.png)
 
 ![Successful frontend production build](evidence_screenshots/09-h6-npm-build.png)

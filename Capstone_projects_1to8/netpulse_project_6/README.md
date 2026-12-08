@@ -21,7 +21,7 @@ On Windows PowerShell, activate with `\.venv\Scripts\Activate.ps1`. Swagger is a
 
 The React form uses this actual schema and posts to the existing endpoint. It does not generate IDs or add backend routes.
 
-For a Swagger registration check, use a fresh ID such as `RTR-108`, then submit it again to verify the 409 duplicate response. The React walkthrough uses `RTR-106`.
+The Swagger evidence captures `RTR-110` being created with HTTP 201; submitting the same request again returns HTTP 409. `RTR-110` is already stored in this persistent verification database, so use a fresh unused ID for another successful registration check. The React walkthrough uses `RTR-106`.
 
 In Terminal 2, start the React app:
 
@@ -63,7 +63,7 @@ python scripts/seed_devices.py
 python scripts/seed_devices.py
 ```
 
-The second run inserts zero devices and skips the 15 existing demo rows. Existing records are not overwritten. Project 6 started from the 18-device H5 database; H6 added `RTR-106` via React and `RTR-108`, `RTR-109`, and `RTR-110` during Swagger registration checks. This verification copy now has 22 devices: 16 online and 6 offline. Other databases may have different totals.
+The second run inserts zero devices and skips the 15 existing demo rows. Existing records are not overwritten. Project 6 started from the 18-device H5 database; H6 added `RTR-106` via React and `RTR-110` for the Swagger registration check. This verification copy now has 20 devices: 14 online and 6 offline. The two inherited `Branch Router` entries have different IDs and IP addresses and are preserved as distinct devices. Other databases may have different totals.
 
 ## Dashboard
 
