@@ -1,5 +1,6 @@
 #!/bin/bash
 # NetPulse Django - Verification Script
+set -euo pipefail
 
 echo "=================================="
 echo "NetPulse Django Verification"
@@ -24,12 +25,11 @@ echo "------------------------------"
 python manage.py showmigrations devices
 echo ""
 
-# 3. Run database reset and seed
-echo "3. Reset Database and Seed Data"
+# 3. Apply migrations without resetting learner data
+echo "3. Apply Migrations and Seed Data"
 echo "------------------------------"
-rm -f db.sqlite3
-python manage.py migrate --no-input > /dev/null 2>&1
-echo "Database reset and migrated"
+python manage.py migrate --no-input
+echo "Database migrated; existing data preserved"
 echo ""
 
 # 4. Run seed command (first run)
@@ -71,7 +71,7 @@ echo ""
 # 7. Run all tests
 echo "7. Running Test Suite"
 echo "------------------------------"
-python manage.py test devices --no-input -v 0 2>&1 | tail -3
+python manage.py test devices --no-input -v 1
 echo ""
 
 # 8. Show final statistics
