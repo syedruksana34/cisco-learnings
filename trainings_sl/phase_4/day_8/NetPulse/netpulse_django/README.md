@@ -21,6 +21,8 @@ A Django implementation of the NetPulse network device monitoring application. T
 
 ## Setup Instructions
 
+For a stable local session key, set `DJANGO_SECRET_KEY` in your environment before starting Django. If it is unset, the development server generates a temporary key at startup. Never commit a production secret key.
+
 ### 1. Environment Setup (Linux/Mac)
 
 ```bash
@@ -246,18 +248,8 @@ python manage.py test devices -v 2
 ### Test Output Example
 
 ```
-Running 9 tests...
-test_device_creation ✓
-test_device_id_unique ✓
-test_device_str_representation ✓
-test_device_default_status ✓
-test_device_created_at_auto_set ✓
-test_device_admin_registered ✓
-test_list_display_fields ✓
-test_list_filter_fields ✓
-test_search_fields ✓
-------
-Ran 9 tests in 0.006s
+Found 40 test(s).
+Ran 40 tests
 OK
 ```
 
@@ -324,7 +316,7 @@ Seed command uses `get_or_create()` to prevent duplicates and preserve learner r
 - **Admin Classes**: 1 (DeviceAdmin)
 - **Views**: 2 (dashboard, inventory)
 - **Templates**: 3 (base, dashboard, inventory)
-- **Test Cases**: 9 model/admin + dashboard/inventory/seed tests
+- **Test Cases**: 40 model/admin/dashboard/inventory/seed tests
 - **Seed Records**: 15 predefined network devices
 
 ## Limitations & Design Decisions
@@ -345,7 +337,7 @@ Before submission, verify:
 - [ ] Device model with correct fields and choices
 - [ ] Migrations created and applied successfully
 - [ ] Django Admin displays Devices with CRUD controls
-- [ ] All 9 model/admin tests pass
+- [ ] All 40 app tests pass
 - [ ] Superuser created interactively (not hardcoded)
 - [ ] Dashboard displays correct totals
 - [ ] Inventory table shows all devices
@@ -355,11 +347,11 @@ Before submission, verify:
 - [ ] Seed command runs idempotently
 - [ ] All dashboard/inventory tests pass
 
-## Next Steps (Capstone Prompts)
+## Capstone Prompt Status
 
 1. **Prompt 1 (Complete)**: Django backend, Device model, Admin CRUD
-2. **Prompt 2 (Next)**: Django templates, dashboard, inventory, filters
-3. **Prompt 3 (Final)**: Seed data, ORM examples, final verification
+2. **Prompt 2 (Complete)**: Django templates, dashboard, inventory, filters
+3. **Prompt 3 (Complete)**: Seed data, ORM examples, final verification
 
 ## Documentation References
 
